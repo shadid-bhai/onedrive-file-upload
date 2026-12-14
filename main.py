@@ -3,17 +3,17 @@ import msal
 import requests
 
 #ids and file locations
-CLIENT_ID = ''
+CLIENT_ID = 'enter client id'
 SCOPES = ['Files.ReadWrite']
-LOCAL_FILE_PATH = ""
-ONEDRIVE_FOLDER = ''
+LOCAL_FILE_PATH = "enter file path"
+ONEDRIVE_FOLDER = 'enter onedrive path'
 
 #file size variables
 CHUNK_SIZE = 320 * 1024 * 10
 SMALL_FILE_LIMIT = 4 * 1024 * 1024
 
 #take permission
-app = msal.PublicClientApplication(CLIENT_ID, authority='https://login.microsoftonline.com/')
+app = msal.PublicClientApplication(CLIENT_ID, authority='https://login.microsoftonline.com/{tenant id}')
 result = app.acquire_token_interactive(scopes=SCOPES)
 
 #see if permission was granted
