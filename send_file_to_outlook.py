@@ -3,17 +3,17 @@ import msal
 import requests
 
 #ids and file locations
-CLIENT_ID = '2d5991fd-9269-475f-904f-79fcf5851eb1'
+CLIENT_ID = ''
 SCOPES = ['Files.ReadWrite']
-LOCAL_FILE_PATH = "D:\\PDFs\\Study Materials\\Hands on Machine Learning.epub"
-ONEDRIVE_FOLDER = 'PDFs/Study Materials'
+LOCAL_FILE_PATH = ""
+ONEDRIVE_FOLDER = ''
 
 #file size variables
 CHUNK_SIZE = 320 * 1024 * 10
 SMALL_FILE_LIMIT = 4 * 1024 * 1024
 
 #take permission
-app = msal.PublicClientApplication(CLIENT_ID, authority='https://login.microsoftonline.com/15776a96-aba7-417e-b8c0-61ccbbe12606')
+app = msal.PublicClientApplication(CLIENT_ID, authority='https://login.microsoftonline.com/')
 result = app.acquire_token_interactive(scopes=SCOPES)
 
 #see if permission was granted
